@@ -2,7 +2,7 @@
 #   docker compose -f docker-compose.ghcr.yml up -d
 services:
   fukno:
-    image: ghcr.io/Gredix42/fukno-pop:latest
+    image: ghcr.io/gredix42/fukno-pop:latest
     container_name: fukno-pop
     restart: unless-stopped
     ports:

@@ -35,7 +35,7 @@ mkdir fukno-pop && cd fukno-pop
 mkdir -p data && sudo chown -R 1000:1000 data      # en Windows y macOS no hace falta
 docker run -d --name fukno-pop --restart unless-stopped \
   -p 8095:8080 -v "$(pwd)/data:/data" \
-  ghcr.io/Gredix42/fukno-pop:latest
+  ghcr.io/gredix42/fukno-pop:latest
 ```
 
 O con compose, descargando solo [`docker-compose.ghcr.yml`](../docker-compose.ghcr.yml):
@@ -44,7 +44,7 @@ O con compose, descargando solo [`docker-compose.ghcr.yml`](../docker-compose.gh
 docker compose -f docker-compose.ghcr.yml up -d
 ```
 
-Para actualizar: `docker pull ghcr.io/Gredix42/fukno-pop:latest` y vuelve a crear el contenedor (`docker rm -f fukno-pop` y el mismo `docker run`).
+Para actualizar: `docker pull ghcr.io/gredix42/fukno-pop:latest` y vuelve a crear el contenedor (`docker rm -f fukno-pop` y el mismo `docker run`).
 
 ## 2. Windows o macOS (Docker Desktop)
 
