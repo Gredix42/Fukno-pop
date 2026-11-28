@@ -1,0 +1,32 @@
+Fukno POP
+Copyright (c) 2026 Gredix
+
+Required Notice: Copyright (c) 2026 Gredix (https://github.com/Gredix42/fukno-pop)
+
+Este software se distribuye bajo la licencia PolyForm Noncommercial 1.0.0
+(SPDX: PolyForm-Noncommercial-1.0.0).
+
+Texto oficial y completo de la licencia, que es el que tiene validez:
+https://polyformproject.org/licenses/noncommercial/1.0.0
+
+Resumen (orientativo, no sustituye al texto oficial):
+
+- Puedes usar, copiar, modificar y compartir este software para cualquier
+  fin NO comercial: uso personal, aficiones, estudio, investigación,
+  docencia, y organizaciones sin ánimo de lucro, centros educativos y
+  administraciones públicas.
+- NO puedes usarlo con fines comerciales: venderlo, ofrecerlo como servicio
+  de pago, usarlo para vender figuras o impresiones, ni integrarlo en un
+  producto o servicio comercial.
+- Esto vale también para versiones modificadas o basadas en este código,
+  aunque el cambio sea pequeño: siguen conteniendo este software y no se
+  pueden usar con fines comerciales.
+- Si lo compartes o publicas una versión modificada, tienes que incluir esta
+  licencia o su dirección, y la línea "Required Notice" de arriba. Quien la
+  reciba queda sujeto a las mismas condiciones.
+- Se ofrece tal cual, sin garantías de ningún tipo.
+
+Para un uso comercial hace falta un permiso aparte del autor.
+
+Las librerías de public/vendor/ tienen sus propias licencias (MIT y
+Apache-2.0): ver THIRD_PARTY_NOTICES.md.

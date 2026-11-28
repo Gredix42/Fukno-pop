@@ -1,0 +1,13 @@
+# Fukno POP · docker compose up -d --build
+services:
+  fukno:
+    build: .
+    image: fukno-pop:latest
+    container_name: fukno-pop
+    restart: unless-stopped
+    ports:
+      - "8095:8080"          # puerto-en-tu-máquina:puerto-del-contenedor
+    environment:
+      - MAX_MB=80            # tamaño máximo de una figura subida (MB)
+    volumes:
+      - ./data:/data         # biblioteca de figuras y piezas (haz copia de esta carpeta)

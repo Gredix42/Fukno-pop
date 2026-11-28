@@ -1,0 +1,229 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Fukno POP</title>
+<link rel="icon" href="favicon.ico" sizes="any">
+<link rel="icon" type="image/png" sizes="32x32" href="icons/favicon-32.png">
+<link rel="icon" type="image/png" sizes="16x16" href="icons/favicon-16.png">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<link rel="manifest" href="site.webmanifest" crossorigin="use-credentials">
+<meta name="theme-color" content="#1e2128">
+<style>
+  :root {
+    --bg: #0d1117; --panel: #161b22; --edge: #30363d; --text: #e6edf3; --muted: #8b949e;
+    --accent: #ff9800; --orange: #f0883e;
+    --grad: linear-gradient(135deg, #ffe066 0%, #ff9800 55%, #d84315 100%); --sel-bg: #2e2312; --green: #3fb950; --danger: #f85149;
+  }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; height: 100%; background: var(--bg); color: var(--text);
+    font: 14px/1.45 'Segoe UI', system-ui, -apple-system, sans-serif; }
+  body { display: grid; grid-template-columns: 340px 1fr 330px; grid-template-rows: 56px 1fr; height: 100vh; }
+  header { grid-column: 1 / -1; display: flex; align-items: center; gap: 12px; padding: 0 18px;
+    border-bottom: 1px solid var(--edge); background: var(--panel); }
+  header .logo { width: 34px; height: 34px; display: block; margin-right: -2px; }
+  header h1 { font-size: 17px; margin: 0; letter-spacing: .2px; }
+  header h1 span { background: var(--grad); -webkit-background-clip: text; background-clip: text; color: transparent; }
+  header .sub { color: var(--muted); font-size: 13px; }
+  aside { overflow-y: auto; border-right: 1px solid var(--edge); background: var(--panel); padding: 14px; }
+  aside#right { border-right: 0; border-left: 1px solid var(--edge); display: flex; flex-direction: column; }
+  aside#right section { flex: 1; display: flex; flex-direction: column; min-height: 0; margin: 0; }
+  #pieceGrid { flex: 1; overflow-y: auto; display: grid; grid-template-columns: repeat(auto-fill, minmax(130px, 1fr)); gap: 8px; align-content: start; margin-top: 10px; padding-right: 2px; }
+  .pitem { position: relative; border: 1px solid var(--edge); border-radius: 9px; background: #0d1117; padding: 6px; cursor: pointer; display: flex; flex-direction: column; gap: 3px; }
+  .pitem:hover { border-color: #8b949e; }
+  .pitem.in { border-color: #6e5330; }
+  .pitem.on { border-color: var(--accent); background: var(--sel-bg); }
+  .pitem img { width: 100%; aspect-ratio: 1; object-fit: contain; border-radius: 6px; background: #1c2129; }
+  .pitem small { color: var(--accent); font-size: 10.5px; text-transform: uppercase; letter-spacing: .6px; }
+  .pitem span { font-size: 12px; line-height: 1.25; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+  .pitem .pdel { position: absolute; top: 4px; right: 4px; padding: 1px 6px; font-size: 11px; opacity: 0; background: rgba(13,17,23,.85); }
+  .pitem:hover .pdel { opacity: 1; }
+  .pitem .pdel:hover { color: var(--danger); border-color: var(--danger); }
+  select.inp { background: #0d1117; border: 1px solid var(--edge); color: var(--text); border-radius: 7px; padding: 6px 8px; font: inherit; width: 100%; }
+  main { position: relative; overflow: hidden; }
+  #view { width: 100%; height: 100%; display: block; }
+  section { border: 1px solid var(--edge); border-radius: 10px; padding: 12px; margin-bottom: 12px; background: #0f141a; }
+  .h2row { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-bottom: 10px; }
+  .h2row h2 { margin: 0 !important; }
+  section h2 { font-size: 12px; text-transform: uppercase; letter-spacing: 1px; color: var(--muted); margin: 0 0 10px; }
+  p.note { color: var(--muted); font-size: 12.5px; margin: 6px 0 0; }
+  button, .btn { appearance: none; border: 1px solid var(--edge); background: #21262d; color: var(--text);
+    border-radius: 8px; padding: 7px 11px; font: inherit; cursor: pointer; text-decoration: none; display: inline-flex; align-items: center; gap: 6px; }
+  button:hover, .btn:hover { border-color: #8b949e; }
+  button.primary { background: var(--grad); border-color: #ff9800; color: #1b1300; font-weight: 700; }
+  button.primary:hover { filter: brightness(1.08); }
+  button:disabled { opacity: .45; cursor: not-allowed; }
+  button.mini { padding: 3px 8px; font-size: 12px; }
+  button.danger:hover { border-color: var(--danger); color: var(--danger); }
+  .row { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; }
+  .bookmarklet { background: var(--grad); border-color: #ff9800; color: #111; font-weight: 700; cursor: grab; }
+  ol.steps { margin: 8px 0 0; padding-left: 18px; color: var(--muted); font-size: 12.5px; }
+  ol.steps li { margin-bottom: 8px; }
+  ol.steps .step-btn { margin: 6px 0 2px; }
+  ol.steps b { color: var(--text); }
+  #drop { border: 2px dashed var(--edge); border-radius: 10px; padding: 14px; text-align: center; color: var(--muted); cursor: pointer; }
+  #drop.over { border-color: var(--accent); color: var(--text); }
+  ul.list { list-style: none; margin: 0; padding: 0; }
+  ul.list li { display: flex; align-items: center; gap: 8px; padding: 6px 4px; border-radius: 7px; }
+  ul.list li:hover { background: #1c2129; }
+  ul.list li.sel { background: var(--sel-bg); outline: 1px solid var(--accent); }
+  ul.list .grow { flex: 1; min-width: 0; }
+  ul.list .name { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; cursor: pointer; }
+  ul.list .meta { color: var(--muted); font-size: 11.5px; }
+  .swatch { width: 12px; height: 12px; border-radius: 3px; flex: none; }
+  .sizes { display: grid; grid-template-columns: repeat(5, 1fr); gap: 6px; }
+  .sizes button { justify-content: center; padding: 7px 4px; font-size: 12.5px; flex-direction: column; gap: 0; }
+  .sizes button small { color: var(--muted); font-size: 11px; }
+  .sizes button.on { border-color: var(--accent); background: var(--sel-bg); }
+  input[type=number], input[type=text] { background: #0d1117; border: 1px solid var(--edge); color: var(--text);
+    border-radius: 7px; padding: 6px 8px; font: inherit; width: 100%; }
+  label.inline { display: flex; align-items: center; gap: 8px; color: var(--muted); font-size: 13px; }
+  #libSteps { display: flex; flex-wrap: wrap; gap: 5px; margin-top: 2px; }
+  .stepchip { padding: 3px 8px; font-size: 11.5px; border-radius: 999px; }
+  .stepchip small { color: var(--muted); margin-left: 2px; }
+  .stepchip.on { border-color: var(--accent); background: var(--sel-bg); color: #fff; }
+  .stepchip.on small { color: #ffd591; }
+  #libHead { display: flex; align-items: center; justify-content: space-between; gap: 6px; margin-top: 10px; padding-top: 10px; border-top: 1px solid var(--edge); }
+  #libHead b { font-size: 12.5px; text-align: center; flex: 1; }
+  #pieceGrid.bodies { grid-template-columns: 1fr; }
+  #pieceGrid.grouped { display: flex; flex-direction: column; gap: 6px; }
+  .pcat { border: 1px solid var(--edge); border-radius: 9px; background: #0d1117; }
+  .pcat summary { cursor: pointer; padding: 8px 10px; font-size: 12.5px; font-weight: 600; list-style: none; display: flex; align-items: center; gap: 6px; }
+  .pcat summary::-webkit-details-marker { display: none; }
+  .pcat summary::before { content: '▸'; color: var(--muted); transition: transform .15s; }
+  .pcat[open] summary::before { transform: rotate(90deg); }
+  .pcat summary small { margin-left: auto; color: var(--muted); font-weight: 400; }
+  .pcat[open] summary { border-bottom: 1px solid var(--edge); }
+  .pcat .pgrid { display: grid; grid-template-columns: repeat(auto-fill, minmax(120px, 1fr)); gap: 8px; padding: 8px; }
+  .bodyopt { display: grid; grid-template-columns: 44px 1fr; grid-template-rows: auto auto; align-items: center; text-align: left; padding: 10px 12px; column-gap: 10px; }
+  .bodyopt span { grid-row: span 2; font-size: 28px; text-align: center; color: var(--accent); }
+  .bodyopt small { color: var(--muted); font-size: 11.5px; }
+  .bodyopt.on { border-color: var(--accent); background: var(--sel-bg); }
+  #viewbar { position: absolute; left: 12px; right: 12px; bottom: 8px; display: flex; gap: 8px; font-size: 11.5px; color: var(--muted); pointer-events: none; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  #viewbar #version { color: var(--text); font-weight: 600; }
+  #hud { position: absolute; left: 14px; top: 12px; display: flex; gap: 8px; flex-wrap: wrap; }
+  #hud .chip { background: rgba(22,27,34,.85); border: 1px solid var(--edge); border-radius: 999px; padding: 4px 10px; font-size: 12.5px; }
+  #gizmo { position: absolute; right: 14px; top: 12px; display: none; gap: 6px; }
+  #gizmo button.on { border-color: var(--accent); background: var(--sel-bg); }
+  #empty { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; text-align: center;
+    color: var(--muted); pointer-events: none; padding: 30px; }
+  #empty b { color: var(--text); display: block; font-size: 18px; margin-bottom: 6px; }
+  #toast { position: fixed; bottom: 18px; left: 50%; transform: translateX(-50%); background: #21262d; border: 1px solid var(--edge);
+    padding: 9px 14px; border-radius: 9px; opacity: 0; transition: opacity .25s; pointer-events: none; z-index: 10; max-width: 80vw; }
+  #toast.show { opacity: 1; }
+  #toast.err { border-color: var(--danger); }
+  .vbtn { width: 100%; margin: 5px 0 2px; padding: 4px 8px 4px 4px; justify-content: flex-start; background: #0d1117; }
+  .vbtn img { width: 38px; height: 38px; border-radius: 6px; background: #1c2129; flex: none; object-fit: contain; }
+  .vbtn span { flex: 1; min-width: 0; text-align: left; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; font-size: 12.5px; }
+  .vbtn b { color: var(--muted); font-weight: 400; }
+  .vpicker { position: fixed; z-index: 20; background: var(--panel); border: 1px solid var(--accent); border-radius: 12px;
+    box-shadow: 0 12px 40px rgba(0,0,0,.55); overflow-y: auto; padding: 10px; }
+  .vhead { color: var(--muted); font-size: 12px; text-transform: uppercase; letter-spacing: 1px; margin: 0 2px 8px; }
+  .vgrid { display: grid; grid-template-columns: repeat(auto-fill, minmax(112px, 1fr)); gap: 8px; }
+  .vitem { flex-direction: column; gap: 4px; padding: 6px; background: #0d1117; align-items: stretch; }
+  .vitem img { width: 100%; aspect-ratio: 1; border-radius: 7px; background: #1c2129; object-fit: contain; }
+  .vitem span { font-size: 11.5px; line-height: 1.25; color: var(--text); text-align: center;
+    display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+  .vitem.on { border-color: var(--accent); background: var(--sel-bg); }
+  @media (max-width: 1150px) { body { grid-template-columns: 320px 1fr; grid-template-rows: 56px 1fr 300px; } aside#right { grid-column: 1 / -1; grid-row: 3; border-left: 0; border-top: 1px solid var(--edge); } }
+  @media (max-width: 820px) { body { grid-template-columns: 1fr; grid-template-rows: 56px 46vh auto auto; height: auto; } aside { grid-row: 3; border-right: 0; border-top: 1px solid var(--edge); } aside#right { grid-row: 4; height: 70vh; } main { grid-row: 2; } }
+</style>
+<script type="importmap">
+{ "imports": { "three": "./vendor/three.module.js", "three/addons/": "./vendor/addons/" } }
+</script>
+</head>
+<body>
+<header>
+  <img class="logo" src="icons/logo-64.png" alt="" width="34" height="34">
+  <h1>Fukno <span>POP</span></h1>
+</header>
+
+<aside>
+  <section>
+    <h2>1 · Desde la web de Funko</h2>
+    <ol class="steps">
+      <li>Instala el marcador (solo la primera vez): arrastra este botón naranja a tu barra de marcadores.
+        <div class="row step-btn">
+          <a class="btn bookmarklet" id="bookmarklet" href="#" title="Arrástrame a la barra de marcadores">⇪ Descargar Fukno POP</a>
+        </div>
+      </li>
+      <li>Abre el configurador de Pop! Yourself y elige el tipo de cuerpo.
+        <div class="row step-btn">
+          <a class="btn" href="https://funko.com/es/build-your-custom-pop/" target="_blank" rel="noopener">↗ Abrir Pop! Yourself</a>
+        </div>
+      </li>
+      <li>En el configurador, pulsa el marcador <b>Descargar Fukno POP</b>: aparece el panel <b>Fukno · grabando</b>.</li>
+      <li>Selecciona las piezas que quieras (pelo, ropa, accesorios, mascotas…): cada una que te pruebes se graba como variante.</li>
+      <li>Cuando acabes, pulsa <b>Descargar Fukno POP</b> en ese panel: se descargará un archivo <b>.glb</b> con la figura ya montada y todas sus variantes.</li>
+    </ol>
+  </section>
+
+  <section>
+    <h2>2 · Carga el archivo descargado</h2>
+    <div id="drop">Arrastra aquí el <b>.glb</b> descargado en el paso 1<br><small>o haz clic para elegirlo · también vale <b>.gltf + .bin</b></small></div>
+    <input id="files" type="file" multiple accept=".glb,.gltf,.bin" hidden>
+    <p class="note">Las piezas sueltas llegan sin colocar: selecciónalas y ajústalas con las flechas (W mover · E rotar · R escalar).</p>
+  </section>
+
+  <section>
+    <div class="h2row"><h2>3 · Piezas</h2><button class="mini" id="clearFig" disabled title="Quitar todas las piezas de la figura actual (no borra la biblioteca)">Limpiar</button></div>
+    <ul class="list" id="parts"><li class="meta">Sin piezas cargadas.</li></ul>
+  </section>
+
+  <section>
+    <h2>4 · Tamaño de impresión</h2>
+    <div class="sizes" id="sizes"></div>
+    <div class="row" style="margin-top:8px">
+      <label class="inline" style="flex:1">Altura (mm) <input id="height" type="number" min="5" max="2000" step="1" value="100"></label>
+    </div>
+    <p class="note" id="dims">—</p>
+  </section>
+
+  <section>
+    <h2>5 · Exportar</h2>
+    <div class="row">
+      <button class="primary" id="stl" disabled>STL figura completa</button>
+      <button id="stlParts" disabled>STL por piezas (ZIP)</button>
+      <button id="glb" disabled>GLB</button>
+    </div>
+    <p class="note">STL en milímetros, con Z hacia arriba y la base en Z=0, listo para el laminador.</p>
+  </section>
+
+  <section>
+    <h2>Biblioteca</h2>
+    <div class="row" style="margin-bottom:8px">
+      <input id="figName" type="text" placeholder="Nombre de la figura actual">
+      <button id="save" disabled>Guardar figura actual</button>
+    </div>
+    <ul class="list" id="library"><li class="meta">Cargando…</li></ul>
+  </section>
+</aside>
+
+<main>
+  <canvas id="view"></canvas>
+  <div id="hud"></div>
+  <div id="gizmo">
+    <button data-mode="translate" class="on" title="Mover (W)">Mover</button>
+    <button data-mode="rotate" title="Rotar (E)">Rotar</button>
+    <button data-mode="scale" title="Escalar (R)">Escalar</button>
+    <button data-mode="none" title="Soltar (Esc)">✕</button>
+  </div>
+  <div id="viewbar"><span id="version">Fukno POP</span><span class="sep">·</span><span>Clic izq.: seleccionar · Clic der.: girar · Clic central o Mayús + der.: desplazar · Rueda: zoom</span></div>
+  <div id="empty"><div><b>Aún no hay figura</b>Envíala desde Funko con el marcador, arrastra archivos o abre una de la biblioteca.</div></div>
+</main>
+<aside id="right">
+  <section>
+    <div class="h2row"><h2>Biblioteca de piezas</h2><button class="mini danger" id="clearLib" disabled title="Borrar del NAS las piezas que se ven en la lista">Borrar todas</button></div>
+    <div id="libSteps"></div>
+    <div id="libHead"></div>
+    <input id="pieceSearch" type="text" placeholder="Buscar en este paso…" style="margin-top:8px">
+    <p class="note">Las piezas se guardan solas al recibir o cargar figuras. Clic en una para ponérsela a la figura.</p>
+    <div id="pieceGrid"></div>
+  </section>
+</aside>
+<div id="toast"></div>
+
+<script type="module" src="./app.js"></script>
+</body>
+</html>

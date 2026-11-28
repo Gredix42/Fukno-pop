@@ -1,0 +1,16 @@
+{
+  "name": "fukno-limpiar",
+  "version": "1.0.0",
+  "description": "Descomprime (Draco/meshopt) y quita texturas de un modelo .gltf/.glb para abrirlo en Blender o en el laminador",
+  "type": "module",
+  "private": true,
+  "license": "PolyForm-Noncommercial-1.0.0",
+  "bin": { "fukno-limpiar": "fukno-limpiar.mjs" },
+  "dependencies": {
+    "@gltf-transform/core": "4.5.1",
+    "@gltf-transform/extensions": "4.5.1",
+    "@gltf-transform/functions": "4.5.1",
+    "draco3dgltf": "1.5.9",
+    "meshoptimizer": "1.3.0"
+  }
+}

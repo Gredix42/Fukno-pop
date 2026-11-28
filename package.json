@@ -1,0 +1,10 @@
+{
+  "name": "fukno-pop",
+  "version": "1.1.0",
+  "description": "Montador STL para figuras de Pop! Yourself: marcador para el configurador, visor 3D, biblioteca local y exportación a STL",
+  "type": "module",
+  "private": true,
+  "license": "PolyForm-Noncommercial-1.0.0",
+  "engines": { "node": ">=18" },
+  "scripts": { "start": "node server.js" }
+}

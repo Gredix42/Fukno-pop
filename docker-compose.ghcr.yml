@@ -1,0 +1,13 @@
+# Fukno POP con la imagen ya publicada (no hace falta descargar el código):
+#   docker compose -f docker-compose.ghcr.yml up -d
+services:
+  fukno:
+    image: ghcr.io/Gredix42/fukno-pop:latest
+    container_name: fukno-pop
+    restart: unless-stopped
+    ports:
+      - "8095:8080"          # puerto-en-tu-máquina:puerto-del-contenedor
+    environment:
+      - MAX_MB=80            # tamaño máximo de una figura subida (MB)
+    volumes:
+      - ./data:/data         # biblioteca de figuras y piezas (haz copia de esta carpeta)

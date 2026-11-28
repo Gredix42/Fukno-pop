@@ -1,0 +1,19 @@
+# Datos de la biblioteca (modelos descargados de Funko: no se suben al repositorio)
+data/
+*.glb
+*.gltf
+*.bin
+*.stl
+!public/vendor/**
+
+# Node
+node_modules/
+npm-debug.log*
+*.log
+
+# Sistema
+.DS_Store
+Thumbs.db
+
+# Paquetes
+*.zip
