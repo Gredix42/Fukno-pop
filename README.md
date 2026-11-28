@@ -124,7 +124,7 @@ Fukno POP **no tiene usuarios ni contraseñas**: cualquiera que llegue a la web 
 
 ## Licencia
 
-**Uso no comercial.** Fukno POP se distribuye bajo la licencia [PolyForm Noncommercial 1.0.0](https://polyformproject.org/licenses/noncommercial/1.0.0) (ver [LICENSE](LICENSE)):
+**Uso no comercial.** Fukno POP se distribuye bajo la licencia [PolyForm Noncommercial 1.0.0](https://polyformproject.org/licenses/noncommercial/1.0.0) (ver [LICENSE.md](LICENSE.md)):
 
 - ✅ Puedes usarlo, modificarlo y compartirlo para uso personal, aficiones, estudio, docencia u organizaciones sin ánimo de lucro.
 - ❌ No puedes venderlo, ofrecerlo como servicio de pago, usarlo para vender figuras o impresiones ni meterlo en un producto comercial.

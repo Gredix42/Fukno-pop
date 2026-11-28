@@ -11,4 +11,4 @@ La carpeta `public/vendor/` incluye estas librerías, sin modificar, para que la
 
 La herramienta opcional `tools/limpiar/` usa, al instalarla con npm, [glTF-Transform](https://github.com/donmccurdy/glTF-Transform) (MIT), `draco3dgltf` (Apache-2.0) y `meshoptimizer` (MIT).
 
-Cada licencia se aplica a su librería. El resto del código del repositorio está bajo la licencia PolyForm Noncommercial 1.0.0 de `LICENSE` (uso no comercial).
+Cada licencia se aplica a su librería. El resto del código del repositorio está bajo la licencia PolyForm Noncommercial 1.0.0 de `LICENSE.md` (uso no comercial).
